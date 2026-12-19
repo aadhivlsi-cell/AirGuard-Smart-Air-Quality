@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>AirGuard &ndash; Smart Air Quality Dashboard</title>
+  <style>
+    body { font-family: system-ui, sans-serif; background: #090d16; color: #f8fafc; margin: 0; padding: 24px; }
+    h1 { margin: 0 0 6px 0; font-size: 1.5rem; }
+    .sub { color: #94a3b8; margin-bottom: 20px; font-size: 0.9rem; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 16px; }
+    .card { background: #161f33; border-radius: 10px; padding: 16px; border-left: 6px solid #22c55e; }
+    .card.MODERATE { border-left-color: #eab308; }
+    .card.POOR { border-left-color: #f97316; }
+    .card.HAZARDOUS { border-left-color: #ef4444; }
+    .badge { padding: 2px 9px; border-radius: 999px; font-size: 0.75rem; font-weight: 700; }
+    .GOOD { background: #166534; }
+    .MODERATE { background: #854d0e; }
+    .POOR { background: #9a3412; }
+    .HAZARDOUS { background: #991b1b; }
+    .meta { color: #cbd5e1; font-size: 0.85rem; margin-top: 6px; }
+    .recs { color: #fde68a; font-size: 0.83rem; margin-top: 8px; }
+  </style>
+</head>
+<body>
+  <h1>AirGuard &mdash; Smart Air Quality Monitoring Dashboard</h1>
+  <div class="sub">Real-time particulate, VOC, CO, thermal telemetry, AI anomaly scores, and auto-ventilation state.</div>
+  <div id="grid" class="grid">Waiting for AirGuard telemetry...</div>
+  <script>
+    async function refresh() {
+      try {
+        const res = await fetch('/api/stations');
+        const list = await res.json();
+        const grid = document.getElementById('grid');
+        if (!list.length) {
+          grid.innerHTML = '<p>No active AirGuard nodes received yet.</p>';
+          return;
+        }
+        grid.innerHTML = list.map(s => `
+          <div class="card ${s.status}">
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+              <strong>${s.node_id} &bull; ${s.location || 'N/A'}</strong>
+              <span class="badge ${s.status}">${s.status}</span>
+            </div>
+            <div class="meta">PM2.5: <strong>${s.pm25_ugm3} &mu;g/m&sup3;</strong> | Anomaly: ${s.anomaly_score}</div>
+            <div class="meta">MQ-135 ADC: ${s.mq135_adc} | CO ADC: ${s.co_adc}</div>
+            <div class="meta">Temp: ${s.temp_c}&deg;C | Humidity: ${s.humidity}% | Fan: ${s.fan_active ? 'ON' : 'OFF'}</div>
+            <div class="meta">Last seen: ${s.last_seen}</div>
+            ${s.recommendations && s.recommendations.length ? `<div class="recs">&#9888; ${s.recommendations.join(' | ')}</div>` : ''}
+          </div>
+        `).join('');
+      } catch (e) {
+        console.error(e);
+      }
+    }
+    refresh();
+    setInterval(refresh, 2500);
+  </script>
+</body>
+</html>

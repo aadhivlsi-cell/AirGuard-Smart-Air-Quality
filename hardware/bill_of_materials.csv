@@ -1,0 +1,10 @@
+Item,Component,Specification,Quantity,Unit_Cost_INR,Notes
+1,ESP32 DevKit V1,Wi-Fi/BLE Dual-Core MCU,1,450,Main AirGuard controller
+2,MQ-135 Sensor,Air Quality / VOC / NH3 Module,1,150,Ambient pollutant sensing
+3,MQ-7 Sensor,Carbon Monoxide Module,1,170,CO hazard monitoring
+4,DHT22,Temperature & Humidity Sensor,1,240,Climate compensation
+5,Optical Dust Sensor,GP2Y1010AU0F / Analog PM Module,1,480,Particulate matter estimation
+6,1-Channel Relay Module,5V Optocoupler Relay,1,90,Exhaust fan / purifier control
+7,Active Buzzer,5V Piezo Alarm,1,25,Hazardous AQI alert
+8,LEDs (Green/Red),5mm + 220 Ohm resistors,2,10,Air quality indicators
+9,5V Power Supply, regulated USB/SMPS Adapter,1,180,Continuous node power

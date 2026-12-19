@@ -1,0 +1,21 @@
+AirGuard - ESP32 Wiring Guide
+==============================
+
+1. DHT22 (Temperature & Humidity)
+   - VCC  -> 3.3V
+   - GND  -> GND
+   - DATA -> GPIO 4
+
+2. Gas Sensors
+   - MQ-135 VCC -> 5V (VIN), GND -> GND, A0 -> GPIO 34
+   - MQ-7   VCC -> 5V (VIN), GND -> GND, A0 -> GPIO 35
+
+3. Optical Dust Sensor
+   - LED Control -> GPIO 25
+   - Analog Out  -> GPIO 32
+
+4. Actuators & Indicators
+   - Exhaust/Purifier Relay -> GPIO 26
+   - Active Buzzer          -> GPIO 14
+   - Green LED (GOOD)       -> GPIO 27 (via 220 Ohm to GND)
+   - Red LED (NOT GOOD)     -> GPIO 33 (via 220 Ohm to GND)
