@@ -1,6 +1,14 @@
-# AirGuard – Smart Air Quality Monitoring System
+# AirGuard · Air quality monitor
 
-A complete project build package for an IoT + AI-enabled **Smart Air Quality Monitoring System** designed for indoor spaces, campuses, industrial zones, and urban roadside stations. It measures particulate matter (`PM2.5`/`PM10` via PMS5003/GP2Y1010AU0F-style UART/analog hookup), toxic/combustible gases (`MQ-135` air quality, `MQ-7` CO), temperature & humidity (`DHT22`), computes an on-device **AQI & AI trend/anomaly score** on an ESP32, and streams JSON telemetry over MQTT to a Flask live dashboard.
+**ESP32 · MQTT · Python**
+
+Explore how a dust sensor, gas sensors and a DHT22 feed a live air quality dashboard. Track the estimated PM2.5 level alongside the fan state.
+
+[Sensor firmware](firmware/esp32_airguard.ino) · [Air quality rules](backend/aqi_rules.py) · [Dashboard](dashboard/index.html)
+
+Start with the analog dust input and follow `pm25_ugm3` through the project. The estimate and synthetic training data are for experiments. Use calibrated reference instruments for real exposure decisions.
+
+Use a private MQTT broker for your experiments. Keep real credentials and identifying telemetry out of commits.
 
 ## Directory Structure
 ```
@@ -49,3 +57,7 @@ Open `http://127.0.0.1:5000` to view station cards, AQI categories (`GOOD`, `MOD
    - `Adafruit Unified Sensor`
 3. Edit Wi-Fi credentials, MQTT broker, `NODE_ID`, and `LOCATION_NAME` in `firmware/config.h`.
 4. Upload to **ESP32 Dev Module**.
+
+## Try your own version
+
+Add a comparison chart for estimated PM2.5 and a calibrated reference reading. Fork the repository to experiment and open an issue with your findings. If this guide helped you build the project, a star helps others find it.
