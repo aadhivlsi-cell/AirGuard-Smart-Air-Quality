@@ -1,10 +1,10 @@
-# AirGuard · Air quality monitor
+# AirGuard — ESP32 air quality monitoring with MQTT
 
 **ESP32 · MQTT · Python**
 
-Explore how a dust sensor, gas sensors and a DHT22 feed a live air quality dashboard. Track the estimated PM2.5 level alongside the fan state.
+Track estimated PM2.5, gas sensor readings, temperature and humidity with an ESP32 and a Python Flask dashboard.
 
-[Sensor firmware](firmware/esp32_airguard.ino) · [Air quality rules](backend/aqi_rules.py) · [Dashboard](dashboard/index.html)
+[Project guide](https://aadhivlsi-cell.github.io/projects/airguard.html) · [Source code](firmware/esp32_airguard.ino) · [Air quality rules](backend/aqi_rules.py)
 
 Start with the analog dust input and follow `pm25_ugm3` through the project. The estimate and synthetic training data are for experiments. Use calibrated reference instruments for real exposure decisions.
 
@@ -57,6 +57,10 @@ Open `http://127.0.0.1:5000` to view station cards, AQI categories (`GOOD`, `MOD
    - `Adafruit Unified Sensor`
 3. Edit Wi-Fi credentials, MQTT broker, `NODE_ID`, and `LOCATION_NAME` in `firmware/config.h`.
 4. Upload to **ESP32 Dev Module**.
+
+## What does the air quality dashboard show?
+
+An analog dust input supplies a particulate estimate. The ESP32 sends that estimate alongside raw MQ-135 and MQ-7 values, DHT22 readings and a fan status flag. The dashboard groups readings by station.
 
 ## Try your own version
 
